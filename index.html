@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>أحمد البركه — مطور ويب</title>
+  <meta name="description" content="أحمد البركه — مطور ويب Frontend متخصص في React وTypeScript، أعمل على مشاريع ويب حديثة وأداء عالي.">
+  <meta name="author" content="أحمد خالد البركه">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+  </noscript>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style id="theme-styles">
+    :root {
+      --bg: #0f172a;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --card-bg: rgba(15, 23, 42, 0.7);
+      --border-radius: 16px;
+      --shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .light-mode {
+      --bg: #ffffff;
+      --text: #1e293b;
+      --text-secondary: #64748b;
+      --accent: #0ea5e9;
+      --card-bg: rgba(248, 250, 252, 0.8);
+      --shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      position: relative;
+      cursor: none;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        cursor: default !important;
+      }
+    }
+
+    /* Custom Cursor */
+    .cursor, .cursor.follower {
+      position: fixed;
+      pointer-events: none;
+      z-index: 10000;
+      transform: translate(-50%, -50%);
+      mix-blend-mode: difference;
+    }
+    .cursor { width: 20px; height: 20px; border: 2px solid var(--accent); border-radius: 50%; transition: transform 0.2s; }
+    .cursor.follower { width: 40px; height: 40px; border: 1px solid rgba(56, 189, 248, 0.5); transition: transform 0.3s; }
+
+    a, .btn, .social-link, .project-btn, #theme-toggle, .nav-link {
+      position: relative;
+    }
+
+    a:hover ~ .cursor,
+    .btn:hover ~ .cursor,
+    .social-link:hover ~ .cursor,
+    .project-btn:hover ~ .cursor,
+    #theme-toggle:hover ~ .cursor,
+    .nav-link:hover ~ .cursor {
+      transform: translate(-50%, -50%) scale(2);
+      mix-blend-mode: normal;
+      background: var(--accent);
+      border: none;
+    }
+
+    /* Fade-in */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.appear { opacity: 1; transform: translateY(0); }
+
+    /* Navbar */
+    nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  background: var(--bg);
+  border-bottom: 1px solid var(--accent);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-logo {
+  margin-left: 3rem;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+/* زر الهامبرجر */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 4px;
+}
+
+.nav-toggle span {
+  width: 24px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.nav-links {
+    margin-right: 3rem;
+  display: flex;
+  gap: 2rem;
+  font-size: 1.2rem;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-weight: 500;
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    transform: scaleX(1);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 70px;
+    right: -100%;
+    flex-direction: column;
+    background: var(--bg);
+    width: 180px;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    transition: right 0.3s ease;
+    gap: 1.2rem;
+  }
+  .nav-links.active {
+    right: 1.5rem;
+  }
+
+  /* Animation for hamburger */
+  .nav-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+  }
+  .nav-toggle.active span:nth-child(2) {
+    opacity: 0;
+  }
+  .nav-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+  }
+}
+
+    /* Hero Section */
+    header {
+      min-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 2rem;
+      position: relative;
+    }
+
+    /* Hero Container */
+.hero-container {
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  padding: 4rem 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.code-box {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.code-border {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+.code-tag {
+  position: absolute;
+  bottom: -10px;
+  right: -10px;
+  font-size: 1.8rem;
+  color: var(--accent);
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+  background: var(--bg);
+  padding: 0 6px;
+  border-radius: 4px;
+  z-index: 10;
+}
+
+.code-tag2 {
+  font-size: 1.8rem;
+  color: var(--accent);
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+  background: var(--bg);
+  padding: 0 6px;
+  border-radius: 4px;
+  z-index: 10;
+}
+.code-tag3 {
+    font-size: 3.5rem;
+  color: var(--accent);
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+  background: var(--bg);
+  padding: 0 6px;
+  border-radius: 4px;
+  z-index: 10;
+}
+@keyframes glow {
+  from { box-shadow: 0 0 10px rgba(56, 189, 248, 0.5); }
+  to { box-shadow: 0 0 20px rgba(56, 189, 248, 0.8); }
+}
+
+.hero-text h1 {
+  font-size: clamp(2.8rem, 8vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+
+.hero-text h2 {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin: 0.8rem 0 1.5rem;
+  background: linear-gradient(to right, var(--accent), var(--text));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tech-icons {
+  display: flex;
+  gap: 1.2rem;
+  font-size: 1.6rem;
+}
+
+.tech-icons i {
+  color: var(--accent);
+  transition: transform 0.3s ease;
+}
+
+.tech-icons i:hover {
+  transform: scale(1.25);
+}
+
+    /* Skills Scroll */
+.skills-scroll {
+  background: var(--bg);
+  padding: 1rem 0;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  margin-top: 2rem;
+  /* خطان أزرقان في الوضعين */
+  border-top: 1px solid var(--accent);
+  border-bottom: 1px solid var(--accent);
+}
+
+.scroll-content {
+  display: inline-block;
+  animation: scroll-left 20s linear infinite;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+.scroll-content span {
+  margin-right: 2rem;
+  display: inline-block;
+}
+
+@keyframes scroll-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+    /* Sections */
+    .section {
+      padding: 6rem 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+  font-size: 2.4rem;
+  margin-bottom: 3rem;
+  text-align: center; /* ← العناوين في منتصف الصفحة */
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text);
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%; /* ← تصحيح: الخط تحت المنتصف */
+  transform: translateX(-50%);
+  width: 60px;
+  height: 4px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+    /* About */
+    .about-section {
+      padding: 6rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 4rem;
+    }
+
+    .about-image {
+      width: 300px;
+      height: 300px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #1e293b;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-content {
+      flex: 1;
+    }
+
+    .about-content p {
+      color: var(--text-secondary);
+      margin-bottom: 1.2rem;
+      line-height: 1.6;
+    }
+
+    /* Experience */
+    .experience-section {
+      padding: 6rem 2rem;
+    }
+
+    .exp-item {
+  margin-bottom: 2.5rem;
+}
+
+.exp-card {
+  background: var(--card-bg);
+  padding: 1.5rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.05);
+  transition: all 0.3s ease;
+}
+
+.exp-card:hover {
+  background: rgba(56, 189, 248, 0.05);
+  border-color: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+.exp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.exp-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--accent);
+  direction: ltr;
+  text-align: left;
+}
+
+.exp-date {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  direction: ltr;
+  white-space: nowrap;
+}
+
+.exp-desc {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+    /* Formation */
+    .formation-section {
+      padding: 6rem 2rem;
+    }
+
+    .form-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+
+    }
+
+    .form-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .form-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.2rem;
+    }
+
+    .form-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .form-right {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Projects */
+    .projects-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .project {
+      background: var(--card-bg);
+      padding: 1.8rem;
+      border-radius: var(--border-radius);
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: all 0.4s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .light-mode .project { border-color: rgba(0,0,0,0.08); }
+    .project:hover { border-color: var(--accent); transform: translateY(-5px); }
+
+    .project-preview {
+      width: 100%;
+      height: 160px;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 1.2rem;
+      background: #1e293b;
+    }
+    .project-preview img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .project:hover .project-preview img { transform: scale(1.05); }
+
+    .project h3 {
+      font-size: 1.45rem;
+      margin-bottom: 0.7rem;
+      color: var(--accent);
+    }
+    .project p {
+      color: var(--text-secondary);
+      margin-bottom: 1.2rem;
+      line-height: 1.6;
+      flex-grow: 1;
+    }
+    .project-btn {
+      display: inline-block;
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.3s ease;
+    }
+    .project:hover .project-btn {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Contact */
+    .contact-section {
+      padding: 6rem 2rem;
+      text-align: center;
+    }
+
+    .contact-title {
+      font-size: 2.4rem;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+    }
+
+    .contact-subtitle {
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .contact-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 1.5rem;
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 8px;
+      color: var(--text);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .contact-link:hover {
+      background: var(--accent);
+      color: var(--bg);
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .contact-link i {
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+
+    .contact-link span {
+      font-weight: 600;
+    }
+
+    .contact-link .arrow {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 2rem;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* Theme Toggle */
+#theme-toggle {
+  position: fixed;
+  top: 25px;
+  left: 25px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--card-bg);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2147483647 !important; 
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#theme-toggle:hover {
+  transform: rotate(20deg) scale(1.1);
+}
+
+/* إخفاء أيقونة الشمس في الوضع الافتراضي */
+.sun-icon {
+  display: none;
+}
+
+/* في الوضع النهاري: إظهار الشمس، إخفاء القمر */
+.light-mode #theme-toggle .sun-icon {
+  display: block;
+}
+
+.light-mode #theme-toggle .fa-moon {
+  display: none;
+}
+
+    /* Mobile Touch */
+    @media (hover: none) and (pointer: coarse) {
+      .btn, .social-link, .contact-link { transform: scale(1.02); }
+      .btn:active, .social-link:active, .contact-link:active { transform: scale(0.98); }
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-container {
+        flex-direction: column;
+        gap: 2rem;
+        text-align: center;
+      }
+      .code-box { width: 240px; height: 240px; }
+      .code-tag { font-size: 1.8rem; bottom: -15px; left: 50%; transform: translateX(-50%); }
+      .hero-text h1 { font-size: 2.6rem; }
+      .hero-text h2 { font-size: 2rem; }
+      .tech-icons { justify-content: center; }
+      .nav-links { gap: 1.2rem; }
+      .about-section { flex-direction: column; gap: 2rem; }
+      .about-image { width: 260px; height: 260px; }
+      .skills-scroll { position: relative; margin-top: 1.5rem; }
+      header { min-height: 70vh; }
+    }
+
+    @media (max-width: 600px) {
+      .code-box { width: 200px; height: 200px; }
+      .code-tag { font-size: 1.5rem; bottom: -10px; }
+      .hero-text h1 { font-size: 2.2rem; }
+      .hero-text h2 { font-size: 1.6rem; }
+      .tech-icons { gap: 1rem; font-size: 1.4rem; }
+      .scroll-content span { margin-right: 1.5rem; }
+      #theme-toggle { top: 15px; left: 15px; width: 40px; height: 40px; }
+      .project-preview { height: 140px; }
+      .contact-links { grid-template-columns: 1fr; }
+      .form-item { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .form-right { width: 100%; justify-content: space-between; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor"></div>
+  <div class="cursor follower"></div>
+
+  <!-- Theme Toggle -->
+  <div id="theme-toggle" class="fade-in">
+    <i class="fas fa-moon"></i>
+    <i class="fas fa-sun sun-icon"></i>
+  </div>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="nav-logo"> Dev <span class="code-tag2">/</span></div>
+
+    <div class="nav-toggle" id="navToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="nav-links" id="navLinks">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#formation" class="nav-link">Formation</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+  </nav>
+
+  <!-- Hero -->
+  <header>
+    <div class="hero-container">
+      <div class="code-box">
+        <div class="code-border"></div>
+        <span class="code-tag">&lt;/&gt;</span>
+      </div>
+      <div class="hero-text">
+        <h1>Hi, I’m Ahmed<span class="code-tag3">.</span></h1>
+        <h2>Frontend Dev</h2>
+        <div class="tech-icons">
+          <i class="fab fa-html5" alt="HTML"></i>
+          <i class="fab fa-css3-alt"></i>
+          <i class="fab fa-js"></i>
+          <i class="fab fa-react"></i>
+          <i class="fab fa-node-js"></i>
+          <i class="fab fa-git-alt"></i>
+        </div>
+      </div>
+    </div>
+  
+    <!-- الشريط المتحرك بين خطين -->
+    <div class="skills-scroll">
+      <div class="scroll-content">
+        <span>WEB /</span>
+        <span>PROGRAMMING /</span>
+        <span>DEVELOPMENT /</span>
+        <span>JAVASCRIPT /</span>
+        <span>CSS /</span>
+        <span>FIGMA /</span>
+        <span>GIT /</span>
+        <span>HTML /</span>
+        <span>REACT /</span>
+        <span>NEXT.JS /</span>
+        <span>TYPESCRIPT /</span>
+        <span>NODE.JS /</span>
+        <span>.NET /</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- About -->
+  <section class="section fade-in" id="about">
+    <h2 class="section-title">About.</h2>
+    <div class="about-section">
+      <div class="about-image">
+        <img src="" alt="أحمد البركه">
+      </div>
+      <div class="about-content">
+        <p>
+          Web Developer transitioning to a career in technology.
+        </p>
+        <p>
+          Currently, my focus is on learning and mastering essential web development skills. I have a solid foundation in HTML, CSS, Git and JavaScript.
+        </p>
+        <p>
+          Currently, my focus is on learning and mastering essential web development skills. I have a solid foundation in HTML, CSS, Git and JavaScript.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+<section class="section fade-in" id="experience">
+    <h2 class="section-title">Experience.</h2>
+    
+    <div class="exp-item">
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-title">Lorem | Ipsum <i class="fas fa-external-link-alt" style="font-size: 0.8rem;"></i></div>
+          <div class="exp-date">Jun 2023–Aug 2024</div>
+        </div>
+        <div class="exp-desc">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin malesuada sodales finibus. Donec eget est nec nulla interdum facilisis. Praesent in tellus elementum, euismod quam id, vulputate lectus. Mauris rutrum risus ac mi feugiat gravida. Ut rhoncus libero finibus lorem finibus, vel laoreet nunc hendrerit. Integer nec elementum felis.
+        </div>
+      </div>
+    </div>
+  
+    <div class="exp-item">
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-title">Ipsum | Lorem <i class="fas fa-external-link-alt" style="font-size: 0.8rem;"></i></div>
+          <div class="exp-date">Jun 2022–Dec 2022</div>
+        </div>
+        <div class="exp-desc">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin malesuada sodales finibus. Donec eget est nec nulla interdum facilisis. Praesent in tellus elementum, euismod quam id, vulputate lectus. Mauris rutrum risus ac mi feugiat gravida. Ut rhoncus libero finibus lorem finibus, vel laoreet nunc hendrerit.
+        </div>
+      </div>
+    </div>
+  
+    <div class="exp-item">
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-title">Lorem Ipsum | Lorem Ipsum <i class="fas fa-external-link-alt" style="font-size: 0.8rem;"></i></div>
+          <div class="exp-date">Aug 2019–Dec 2020</div>
+        </div>
+        <div class="exp-desc">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin malesuada sodales finibus. Donec eget est nec nulla interdum facilisis. Praesent in tellus elementum, euismod quam id, vulputate lectus. Mauris rutrum risus ac mi feugiat gravida. Ut rhoncus libero finibus lorem finibus, vel laoreet nunc hendrerit. Integer nec elementum felis.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Formation -->
+  <section class="section fade-in" id="formation">
+    <h2 class="section-title">Formation.</h2>
+       <!-- 1. UI / UX Design -->
+    <div class="form-item">
+        <div class="form-left">
+          <div class="form-icon" style="background: #9B5DE5; color: white; display: flex; align-items: center; justify-content: center;">
+            <i class="fab fa-figma" style="font-size: 1.2rem;"></i>
+          </div>
+          <div class="form-name">UI / UX Design</div>
+        </div>
+        <div class="form-right">
+          <span>Origamid</span>
+          <span dir="ltr">17 hours</span>
+        </div>
+      </div>
+    <div class="form-item">
+      <div class="form-left">
+        <div class="form-icon" style="background: #FF6B6B;">
+          <i class="fab fa-html5" style="color: white;"></i>
+          <i class="fab fa-css3-alt" style="color: white;"></i>
+        </div>
+        <div class="form-name">HTML & CSS</div>
+      </div>
+      <div class="form-right">
+        <span>Origamid</span>
+        <span>23 hours</span>
+      </div>
+    </div>
+    <div class="form-item">
+      <div class="form-left">
+        <div class="form-icon" style="background: rgba(89, 141, 232, 0.903);">
+          <i class="fab fa-css3-alt" style="color: white;"></i>
+        </div>
+        <div class="form-name">CSS Flexbox & Grid</div>
+      </div>
+      <div class="form-right">
+        <span>Origamid</span>
+        <span>8 hours</span>
+      </div>
+    </div>
+    <div class="form-item">
+      <div class="form-left">
+        <div class="form-icon" style="background: #F7B733;">
+          <i class="fab fa-js" style="color: white;"></i>
+        </div>
+        <div class="form-name">JavaScript</div>
+      </div>
+      <div class="form-right">
+        <span>Origamid</span>
+        <span>37 hours</span>
+      </div>
+    </div>
+    <div class="form-item">
+      <div class="form-left">
+        <div class="form-icon" style="background: #103c88e6;">
+          <i class="fab fa-html5" style="color: #FF6B6B;"></i>
+          <i class="fab fa-js" style="color: #F7B733;"></i>
+        </div>
+        <div class="form-name">Aprenda a Programar com JS, HTML e CSS</div>
+      </div>
+      <div class="form-right">
+        <span>Rodrigo Branas</span>
+        <span>12 hours</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="section fade-in" id="projects">
+    <h2 class="section-title">Projects.</h2>
+    <div class="projects-list">
+      <div class="project fade-in">
+        <div class="project-preview">
+          <img src="E:\Project\Front-End\Skitu Project\skitu-logo.jpg" alt="نظام حجز طاولات">
+        </div>
+        <h3>Skitu-Cafe</h3>
+        <p>واجهة حديثة تسمح للزبائن لطلب اوردر من كافيه سكتو و للتواصل معهم</p>
+        <a href="https://ahmedkhaledfathi2.github.io/Skitu-Cafe/" class="project-btn" target="_blank">عرض المشروع</a>
+      </div>
+      <div class="project fade-in">
+        <div class="project-preview">
+          <img src="https://picsum.photos/300/160?random=2" alt="لوحة تحكم مبيعات">
+        </div>
+        <h3>لوحة تحكم تحليلات مبيعات</h3>
+        <p>تصميم داشبورد تفاعلي مع رسوم بيانية حية، تصفية متقدمة، وتصدير بيانات.</p>
+        <a href="#" class="project-btn" target="_blank">عرض المشروع</a>
+      </div>
+      <div class="project fade-in">
+        <div class="project-preview">
+          <img src="https://picsum.photos/300/160?random=3" alt="موقع وكالة">
+        </div>
+        <h3>موقع تعريفي لوكالة إبداعية</h3>
+        <p>تجربة تمرير سلسة، أنميشنات مخصصة، وتحميل فائق السرعة.</p>
+        <a href="#" class="project-btn" target="_blank">عرض المشروع</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section fade-in" id="contact">
+    <h2 class="section-title">Contact.</h2>
+    <p class="contact-subtitle">Contact me or follow my social media</p>
+    <div class="contact-links">
+      <a href="https://linkedin.com/in/ahmed-elbaraka-0b22b4398/" class="contact-link" target="_blank">
+        <div><i class="fab fa-linkedin-in"></i> LinkedIn</div>
+        <div class="arrow"><i class="fas fa-arrow-right"></i></div>
+      </a>
+      <a href="https://github.com/ahmedkhaledfathi2" class="contact-link" target="_blank">
+        <div><i class="fab fa-github"></i> GitHub</div>
+        <div class="arrow"><i class="fas fa-arrow-right"></i></div>
+      </a>
+      <a href="mailto:ahmedkhaledb7@gmail.com" class="contact-link" target="_blank">
+        <div><i class="fas fa-envelope"></i> E-mail</div>
+        <div class="arrow"><i class="fas fa-arrow-right"></i></div>
+      </a>
+      <a href="https://www.instagram.com/ahmed_k_elbaraka?igsh=MTdjd3NpZGo1NDBmMw==" class="contact-link" target="_blank">
+        <div><i class="fab fa-instagram"></i> Instagram</div>
+        <div class="arrow"><i class="fas fa-arrow-right"></i></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 | Elbaraka</p>
+  </footer>
+
+  <script>
+    // Fade-in on scroll
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('appear');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Custom Cursor
+    const cursor = document.querySelector('.cursor');
+    const follower = document.querySelector('.cursor.follower');
+    document.addEventListener('mousemove', (e) => {
+      if (window.innerWidth > 900) {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+        follower.style.left = e.clientX + 'px';
+        follower.style.top = e.clientY + 'px';
+      }
+    });
+
+    // Theme Toggle
+const toggle = document.getElementById('theme-toggle');
+const body = document.body;
+
+// تحميل الإعداد المحفوظ من localStorage
+if (localStorage.getItem('theme') === 'light') {
+  body.classList.add('light-mode');
+}
+
+// تبديل الوضع عند الضغط
+toggle.addEventListener('click', () => {
+  body.classList.toggle('light-mode');
+  const isLight = body.classList.contains('light-mode');
+  localStorage.setItem('theme', isLight ? 'light' : 'dark');
+});
+
+
+
+    // Copy email
+    document.querySelector('.email-copy')?.addEventListener('click', () => {
+      navigator.clipboard.writeText('ahmedkhaledb7@gmail.com').then(() => {
+        const icon = document.querySelector('.email-copy i');
+        const original = icon.className;
+        icon.className = 'fas fa-check';
+        setTimeout(() => icon.className = original, 1500);
+      });
+    });
+
+    // Update active nav link
+    // تحديث الرابط النشط بناءً على القسم الأقرب لمنتصف الشاشة
+window.addEventListener('scroll', () => {
+  const sections = ['about', 'experience', 'formation', 'projects', 'contact'];
+  let current = '';
+
+  let closestSection = null;
+  let minDistance = Infinity;
+
+  sections.forEach(sectionId => {
+    const section = document.getElementById(sectionId);
+    if (!section) return;
+
+    const rect = section.getBoundingClientRect();
+    const distanceFromCenter = Math.abs(rect.top + rect.height / 2 - window.innerHeight / 2);
+
+    if (distanceFromCenter < minDistance) {
+      minDistance = distanceFromCenter;
+      closestSection = sectionId;
+    }
+  });
+
+  if (closestSection) {
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === `#${closestSection}`) {
+        link.classList.add('active');
+      }
+    });
+  }
+});
+    // تلوين النقطة (.) بلون الأزرق (#38bdf8)
+document.querySelectorAll('.section-title').forEach(el => {
+  const text = el.textContent;
+  if (text.trim().endsWith('.')) {
+    el.innerHTML = text.slice(0, -1) + `<span style="color: var(--accent);">.</span>`;
+  }
+});
+
+// Mobile Navbar Toggle
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+
+navToggle.addEventListener('click', () => {
+  navToggle.classList.toggle('active');
+  navLinks.classList.toggle('active');
+});
+
+// إغلاق القائمة عند الضغط على أي رابط
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.addEventListener('click', () => {
+    navToggle.classList.remove('active');
+    navLinks.classList.remove('active');
+  });
+});
+  </script>
+</body>
+</html>
