@@ -1,12 +1,16 @@
 <!DOCTYPE html>
-<html lang="ar" dir="ltr">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>أحمد البركه — مطور ويب</title>
-  <meta name="description" content="أحمد البركه — مطور ويب Frontend متخصص في React وTypeScript، أعمل على مشاريع ويب حديثة وأداء عالي.">
+  <title>Ahmed Elbaraka — Front-end Developer</title>
+  <meta name="description" content="Ahmed Elbaraka — front-end developer building fast, responsive interfaces with HTML, CSS and JavaScript. Portfolio, projects and contact.">
+  <meta property="og:title" content="Ahmed Elbaraka — Front-end Developer">
+  <meta property="og:description" content="Front-end developer from Egypt. Projects built with HTML, CSS and JavaScript.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0f172a">
   <meta name="author" content="أحمد خالد البركه">
-  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
@@ -50,7 +54,7 @@
       overflow-x: hidden;
       scroll-behavior: smooth;
       position: relative;
-      cursor: none;
+      cursor: default;
     }
 
     @media (max-width: 900px) {
@@ -59,31 +63,8 @@
       }
     }
 
-    /* Custom Cursor */
-    .cursor, .cursor.follower {
-      position: fixed;
-      pointer-events: none;
-      z-index: 10000;
-      transform: translate(-50%, -50%);
-      mix-blend-mode: difference;
-    }
-    .cursor { width: 20px; height: 20px; border: 2px solid var(--accent); border-radius: 50%; transition: transform 0.2s; }
-    .cursor.follower { width: 40px; height: 40px; border: 1px solid rgba(56, 189, 248, 0.5); transition: transform 0.3s; }
-
     a, .btn, .social-link, .project-btn, #theme-toggle, .nav-link {
       position: relative;
-    }
-
-    a:hover ~ .cursor,
-    .btn:hover ~ .cursor,
-    .social-link:hover ~ .cursor,
-    .project-btn:hover ~ .cursor,
-    #theme-toggle:hover ~ .cursor,
-    .nav-link:hover ~ .cursor {
-      transform: translate(-50%, -50%) scale(2);
-      mix-blend-mode: normal;
-      background: var(--accent);
-      border: none;
     }
 
     /* Fade-in */
@@ -225,6 +206,24 @@
   align-items: center;
   justify-content: center;
 }
+
+.code-snippet {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.9;
+  color: var(--text);
+  background: rgba(15, 23, 42, 0.55);
+  border-radius: 8px;
+  padding: 18px 20px;
+  max-width: 100%;
+  overflow: hidden;
+  text-align: left;
+  direction: ltr;
+}
+.tok-k { color: #c084fc; }
+.tok-s { color: #7dd3fc; }
+.tok-b { color: #fbbf24; }
 
 .code-border {
   position: absolute;
@@ -381,7 +380,9 @@
 
     .about-image {
       width: 300px;
-      height: 300px;
+      aspect-ratio: 3 / 4;
+      height: auto;
+      flex: 0 0 auto;
       border-radius: 12px;
       overflow: hidden;
       background: #1e293b;
@@ -391,6 +392,8 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: 50% 22%;
+      display: block;
     }
 
     .about-content {
@@ -520,7 +523,8 @@
 
     .project-preview {
       width: 100%;
-      height: 160px;
+      aspect-ratio: 16 / 10;
+      height: auto;
       border-radius: 12px;
       overflow: hidden;
       margin-bottom: 1.2rem;
@@ -529,6 +533,7 @@
     .project-preview img {
       width: 100%; height: 100%;
       object-fit: cover;
+      object-position: top center;
       transition: transform 0.4s ease;
     }
     .project:hover .project-preview img { transform: scale(1.05); }
@@ -683,7 +688,13 @@
       .tech-icons { justify-content: center; }
       .nav-links { gap: 1.2rem; }
       .about-section { flex-direction: column; gap: 2rem; }
-      .about-image { width: 260px; height: 260px; }
+      .about-image { width: 260px; aspect-ratio: 3 / 4; height: auto; }
+
+      .code-snippet {
+        font-size: 0.6rem;
+        line-height: 1.75;
+        padding: 12px 10px;
+      }
       .skills-scroll { position: relative; margin-top: 1.5rem; }
       header { min-height: 70vh; }
     }
@@ -696,7 +707,7 @@
       .tech-icons { gap: 1rem; font-size: 1.4rem; }
       .scroll-content span { margin-right: 1.5rem; }
       #theme-toggle { top: 15px; left: 15px; width: 40px; height: 40px; }
-      .project-preview { height: 140px; }
+      .project-preview { aspect-ratio: 16 / 10; height: auto; }
       .contact-links { grid-template-columns: 1fr; }
       .form-item { flex-direction: column; align-items: flex-start; gap: 1rem; }
       .form-right { width: 100%; justify-content: space-between; }
@@ -704,10 +715,6 @@
   </style>
 </head>
 <body>
-
-  <!-- Custom Cursor -->
-  <div class="cursor"></div>
-  <div class="cursor follower"></div>
 
   <!-- Theme Toggle -->
   <div id="theme-toggle" class="fade-in">
@@ -738,7 +745,11 @@
     <div class="hero-container">
       <div class="code-box">
         <div class="code-border"></div>
-        <span class="code-tag">&lt;/&gt;</span>
+        <pre class="code-snippet" aria-hidden="true"><code><span class="tok-k">const</span> ahmed = {
+  role: <span class="tok-s">'front-end'</span>,
+  stack: [<span class="tok-s">'HTML'</span>, <span class="tok-s">'CSS'</span>, <span class="tok-s">'JS'</span>],
+  open: <span class="tok-b">true</span>
+};</code></pre>
       </div>
       <div class="hero-text">
         <h1>Hi, I’m Ahmed<span class="code-tag3">.</span></h1>
@@ -747,7 +758,6 @@
           <i class="fab fa-html5" alt="HTML"></i>
           <i class="fab fa-css3-alt"></i>
           <i class="fab fa-js"></i>
-          <i class="fab fa-react"></i>
           <i class="fab fa-node-js"></i>
           <i class="fab fa-git-alt"></i>
         </div>
@@ -757,19 +767,14 @@
     <!-- الشريط المتحرك بين خطين -->
     <div class="skills-scroll">
       <div class="scroll-content">
-        <span>WEB /</span>
-        <span>PROGRAMMING /</span>
-        <span>DEVELOPMENT /</span>
-        <span>JAVASCRIPT /</span>
-        <span>CSS /</span>
-        <span>FIGMA /</span>
-        <span>GIT /</span>
         <span>HTML /</span>
-        <span>REACT /</span>
-        <span>NEXT.JS /</span>
-        <span>TYPESCRIPT /</span>
+        <span>CSS /</span>
+        <span>JAVASCRIPT /</span>
         <span>NODE.JS /</span>
-        <span>.NET /</span>
+        <span>GIT /</span>
+        <span>FIGMA /</span>
+        <span>RESPONSIVE DESIGN /</span>
+        <span>UI IMPLEMENTATION /</span>
       </div>
     </div>
   </header>
@@ -779,17 +784,17 @@
     <h2 class="section-title">About.</h2>
     <div class="about-section">
       <div class="about-image">
-        <img src="" alt="أحمد البركه">
+        <img src="assets/ahmed.jpg" alt="Ahmed Elbaraka" width="1086" height="1448" loading="lazy">
       </div>
       <div class="about-content">
         <p>
-          Web Developer transitioning to a career in technology.
+          Front-end developer from Egypt. I build fast, responsive interfaces with HTML, CSS and JavaScript, and I care about the parts people actually feel: the layout, the spacing, and how a page holds up on a phone.
         </p>
         <p>
-          Currently, my focus is on learning and mastering essential web development skills. I have a solid foundation in HTML, CSS, Git and JavaScript.
+          I studied Computer and Information Sciences at Suez Canal University, graduating in 2025. My graduation project was an epilepsy monitoring device, graded Excellent. Web development is mostly self-taught for me, with formal front-end training alongside it.
         </p>
         <p>
-          Currently, my focus is on learning and mastering essential web development skills. I have a solid foundation in HTML, CSS, Git and JavaScript.
+          I am finishing my military service now, and I am open to front-end work from March 2027.
         </p>
       </div>
     </div>
@@ -798,39 +803,39 @@
   <!-- Experience -->
 <section class="section fade-in" id="experience">
     <h2 class="section-title">Experience.</h2>
-    
+
     <div class="exp-item">
       <div class="exp-card">
         <div class="exp-header">
-          <div class="exp-title">Lorem | Ipsum <i class="fas fa-external-link-alt" style="font-size: 0.8rem;"></i></div>
-          <div class="exp-date">Jun 2023–Aug 2024</div>
+          <div class="exp-title">Front-end Developer — Freelance</div>
+          <div class="exp-date">[اكتب التواريخ]</div>
         </div>
         <div class="exp-desc">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin malesuada sodales finibus. Donec eget est nec nulla interdum facilisis. Praesent in tellus elementum, euismod quam id, vulputate lectus. Mauris rutrum risus ac mi feugiat gravida. Ut rhoncus libero finibus lorem finibus, vel laoreet nunc hendrerit. Integer nec elementum felis.
+          I design and build complete front-end projects for small businesses: caf&eacute; sites with menus and WhatsApp ordering, a two-sided caf&eacute; system (customer site plus cashier), a delivery app, and a padel court booking site. All of them plain HTML, CSS and JavaScript, mobile-first, and deployed and live.
         </div>
       </div>
     </div>
-  
+
     <div class="exp-item">
       <div class="exp-card">
         <div class="exp-header">
-          <div class="exp-title">Ipsum | Lorem <i class="fas fa-external-link-alt" style="font-size: 0.8rem;"></i></div>
-          <div class="exp-date">Jun 2022–Dec 2022</div>
+          <div class="exp-title">Front-end Trainee — ITI</div>
+          <div class="exp-date">[اكتب التواريخ]</div>
         </div>
         <div class="exp-desc">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin malesuada sodales finibus. Donec eget est nec nulla interdum facilisis. Praesent in tellus elementum, euismod quam id, vulputate lectus. Mauris rutrum risus ac mi feugiat gravida. Ut rhoncus libero finibus lorem finibus, vel laoreet nunc hendrerit.
+          Formal front-end training: semantic HTML, modern CSS layout (Flexbox and Grid), responsive design, and JavaScript from the fundamentals up to DOM work and events.
         </div>
       </div>
     </div>
-  
+
     <div class="exp-item">
       <div class="exp-card">
         <div class="exp-header">
-          <div class="exp-title">Lorem Ipsum | Lorem Ipsum <i class="fas fa-external-link-alt" style="font-size: 0.8rem;"></i></div>
-          <div class="exp-date">Aug 2019–Dec 2020</div>
+          <div class="exp-title">Military Service — Egyptian Armed Forces</div>
+          <div class="exp-date">[اكتب التواريخ]</div>
         </div>
         <div class="exp-desc">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin malesuada sodales finibus. Donec eget est nec nulla interdum facilisis. Praesent in tellus elementum, euismod quam id, vulputate lectus. Mauris rutrum risus ac mi feugiat gravida. Ut rhoncus libero finibus lorem finibus, vel laoreet nunc hendrerit. Integer nec elementum felis.
+          Compulsory service. I keep building and shipping front-end work alongside it, and I am available for full-time work from March 2027.
         </div>
       </div>
     </div>
@@ -839,67 +844,44 @@
   <!-- Formation -->
   <section class="section fade-in" id="formation">
     <h2 class="section-title">Formation.</h2>
-       <!-- 1. UI / UX Design -->
-    <div class="form-item">
-        <div class="form-left">
-          <div class="form-icon" style="background: #9B5DE5; color: white; display: flex; align-items: center; justify-content: center;">
-            <i class="fab fa-figma" style="font-size: 1.2rem;"></i>
-          </div>
-          <div class="form-name">UI / UX Design</div>
-        </div>
-        <div class="form-right">
-          <span>Origamid</span>
-          <span dir="ltr">17 hours</span>
-        </div>
-      </div>
+
     <div class="form-item">
       <div class="form-left">
-        <div class="form-icon" style="background: #FF6B6B;">
+        <div class="form-icon" style="background: #FF6B6B; display: flex; align-items: center; justify-content: center; gap: 4px;">
           <i class="fab fa-html5" style="color: white;"></i>
           <i class="fab fa-css3-alt" style="color: white;"></i>
         </div>
-        <div class="form-name">HTML & CSS</div>
+        <div class="form-name">Front-end Development</div>
       </div>
       <div class="form-right">
-        <span>Origamid</span>
-        <span>23 hours</span>
+        <span>ITI — Information Technology Institute</span>
+        <span>[اكتب التواريخ]</span>
       </div>
     </div>
+
     <div class="form-item">
       <div class="form-left">
-        <div class="form-icon" style="background: rgba(89, 141, 232, 0.903);">
-          <i class="fab fa-css3-alt" style="color: white;"></i>
+        <div class="form-icon" style="background: #9B5DE5; display: flex; align-items: center; justify-content: center;">
+          <i class="fas fa-briefcase" style="font-size: 1.1rem; color: white;"></i>
         </div>
-        <div class="form-name">CSS Flexbox & Grid</div>
+        <div class="form-name">Skills to be a Freelancer</div>
       </div>
       <div class="form-right">
-        <span>Origamid</span>
-        <span>8 hours</span>
+        <span>ITIDA</span>
+        <span>[اكتب التواريخ]</span>
       </div>
     </div>
+
     <div class="form-item">
       <div class="form-left">
-        <div class="form-icon" style="background: #F7B733;">
-          <i class="fab fa-js" style="color: white;"></i>
+        <div class="form-icon" style="background: #F7B733; display: flex; align-items: center; justify-content: center;">
+          <i class="fas fa-file-word" style="font-size: 1.1rem; color: white;"></i>
         </div>
-        <div class="form-name">JavaScript</div>
+        <div class="form-name">Microsoft Office — Word, PowerPoint, Excel</div>
       </div>
       <div class="form-right">
-        <span>Origamid</span>
-        <span>37 hours</span>
-      </div>
-    </div>
-    <div class="form-item">
-      <div class="form-left">
-        <div class="form-icon" style="background: #103c88e6;">
-          <i class="fab fa-html5" style="color: #FF6B6B;"></i>
-          <i class="fab fa-js" style="color: #F7B733;"></i>
-        </div>
-        <div class="form-name">Aprenda a Programar com JS, HTML e CSS</div>
-      </div>
-      <div class="form-right">
-        <span>Rodrigo Branas</span>
-        <span>12 hours</span>
+        <span>Udemy</span>
+        <span>[اكتب التواريخ]</span>
       </div>
     </div>
   </section>
@@ -908,30 +890,61 @@
   <section class="section fade-in" id="projects">
     <h2 class="section-title">Projects.</h2>
     <div class="projects-list">
+
       <div class="project fade-in">
         <div class="project-preview">
-          <img src="E:\Project\Front-End\Skitu Project\skitu-logo.jpg" alt="نظام حجز طاولات">
+          <img src="assets/shots/skitu.jpg" alt="Skitu Cafe website" width="800" height="500" loading="lazy">
         </div>
-        <h3>Skitu-Cafe</h3>
-        <p>واجهة حديثة تسمح للزبائن لطلب اوردر من كافيه سكتو و للتواصل معهم</p>
-        <a href="https://ahmedkhaledfathi2.github.io/Skitu-Cafe/" class="project-btn" target="_blank">عرض المشروع</a>
+        <h3>Skitu Cafe</h3>
+        <p>A full Arabic caf&eacute; site: category-based menu with sizes and prices, a cart, and order checkout over WhatsApp, with dark mode and Arabic/English switching.</p>
+        <a href="https://ahmedkhaledfathi2.github.io/Skitu-Cafe/" class="project-btn" target="_blank" rel="noopener">View project</a>
       </div>
+
       <div class="project fade-in">
         <div class="project-preview">
-          <img src="https://picsum.photos/300/160?random=2" alt="لوحة تحكم مبيعات">
+          <img src="assets/shots/cent.jpg" alt="Cent Cafe customer site" width="800" height="500" loading="lazy">
         </div>
-        <h3>لوحة تحكم تحليلات مبيعات</h3>
-        <p>تصميم داشبورد تفاعلي مع رسوم بيانية حية، تصفية متقدمة، وتصدير بيانات.</p>
-        <a href="#" class="project-btn" target="_blank">عرض المشروع</a>
+        <h3>Cent Cafe</h3>
+        <p>A caf&eacute; system with two interfaces: a customer site for menu, table orders and delivery, and a separate cashier system. Both read and write the same orders and menu.</p>
+        <a href="https://ahmedkhaledfathi2.github.io/Cent-Cafe/" class="project-btn" target="_blank" rel="noopener">View project</a>
       </div>
+
       <div class="project fade-in">
         <div class="project-preview">
-          <img src="https://picsum.photos/300/160?random=3" alt="موقع وكالة">
+          <img src="assets/shots/hala.jpg" alt="Hala Delivery app" width="800" height="500" loading="lazy">
         </div>
-        <h3>موقع تعريفي لوكالة إبداعية</h3>
-        <p>تجربة تمرير سلسة، أنميشنات مخصصة، وتحميل فائق السرعة.</p>
-        <a href="#" class="project-btn" target="_blank">عرض المشروع</a>
+        <h3>Hala Delivery</h3>
+        <p>A delivery app: categories, nearby restaurants with delivery time and minimum order, a menu page for each restaurant, and a cart. Fully Arabic and built mobile-first.</p>
+        <a href="https://hala-delivery.pages.dev" class="project-btn" target="_blank" rel="noopener">View project</a>
       </div>
+
+      <div class="project fade-in">
+        <div class="project-preview">
+          <img src="assets/shots/olimpico.jpg" alt="Olimpico Padel booking site" width="800" height="500" loading="lazy">
+        </div>
+        <h3>Olimpico Padel</h3>
+        <p>A padel court booking site: pick a court and a time slot, see what is available, and confirm the booking. Dark design, responsive on mobile.</p>
+        <a href="https://olimpico.pages.dev" class="project-btn" target="_blank" rel="noopener">View project</a>
+      </div>
+
+      <div class="project fade-in">
+        <div class="project-preview">
+          <img src="assets/shots/nazm.jpg" alt="Nazm landing page" width="800" height="500" loading="lazy">
+        </div>
+        <h3>Nazm Landing Page</h3>
+        <p>A landing page for a digital product: hero, features, testimonials, pricing and a signup form. Fully Arabic, responsive, with dark mode.</p>
+        <a href="https://github.com/ahmedkhaledfathi2/Landing-Page" class="project-btn" target="_blank" rel="noopener">View code</a>
+      </div>
+
+      <div class="project fade-in">
+        <div class="project-preview">
+          <img src="assets/shots/dashboard.jpg" alt="Personal dashboard" width="800" height="500" loading="lazy">
+        </div>
+        <h3>Personal Dashboard</h3>
+        <p>A personal dashboard with projects, skills, a focus timer and session history, goals, notes and a timeline, all saved in the browser, with dark mode and language switching.</p>
+        <a href="https://github.com/ahmedkhaledfathi2/Personal-Dashboard" class="project-btn" target="_blank" rel="noopener">View code</a>
+      </div>
+
     </div>
   </section>
 
@@ -940,19 +953,19 @@
     <h2 class="section-title">Contact.</h2>
     <p class="contact-subtitle">Contact me or follow my social media</p>
     <div class="contact-links">
-      <a href="https://linkedin.com/in/ahmed-elbaraka-0b22b4398/" class="contact-link" target="_blank">
+      <a href="https://linkedin.com/in/ahmed-elbaraka-0b22b4398/" class="contact-link" target="_blank" rel="noopener">
         <div><i class="fab fa-linkedin-in"></i> LinkedIn</div>
         <div class="arrow"><i class="fas fa-arrow-right"></i></div>
       </a>
-      <a href="https://github.com/ahmedkhaledfathi2" class="contact-link" target="_blank">
+      <a href="https://github.com/ahmedkhaledfathi2" class="contact-link" target="_blank" rel="noopener">
         <div><i class="fab fa-github"></i> GitHub</div>
         <div class="arrow"><i class="fas fa-arrow-right"></i></div>
       </a>
-      <a href="mailto:ahmedkhaledb7@gmail.com" class="contact-link" target="_blank">
+      <a href="mailto:ahmedkhaledb7@gmail.com" class="contact-link" target="_blank" rel="noopener">
         <div><i class="fas fa-envelope"></i> E-mail</div>
         <div class="arrow"><i class="fas fa-arrow-right"></i></div>
       </a>
-      <a href="https://www.instagram.com/ahmed_k_elbaraka?igsh=MTdjd3NpZGo1NDBmMw==" class="contact-link" target="_blank">
+      <a href="https://www.instagram.com/ahmed_k_elbaraka?igsh=MTdjd3NpZGo1NDBmMw==" class="contact-link" target="_blank" rel="noopener">
         <div><i class="fab fa-instagram"></i> Instagram</div>
         <div class="arrow"><i class="fas fa-arrow-right"></i></div>
       </a>
@@ -961,7 +974,7 @@
 
   <!-- Footer -->
   <footer>
-    <p>© 2025 | Elbaraka</p>
+    <p>© 2026 | Elbaraka</p>
   </footer>
 
   <script>
@@ -972,18 +985,6 @@
       });
     }, { threshold: 0.1 });
     document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-    // Custom Cursor
-    const cursor = document.querySelector('.cursor');
-    const follower = document.querySelector('.cursor.follower');
-    document.addEventListener('mousemove', (e) => {
-      if (window.innerWidth > 900) {
-        cursor.style.left = e.clientX + 'px';
-        cursor.style.top = e.clientY + 'px';
-        follower.style.left = e.clientX + 'px';
-        follower.style.top = e.clientY + 'px';
-      }
-    });
 
     // Theme Toggle
 const toggle = document.getElementById('theme-toggle');
